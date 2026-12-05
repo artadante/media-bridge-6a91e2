@@ -16,7 +16,8 @@ export function vlcLinks(url, userAgent) {
   const open = android
     ? `intent://${path}#Intent;scheme=https;action=android.intent.action.VIEW;package=org.videolan.vlc;type=video/*;S.browser_fallback_url=${encodeURIComponent(store)};end`
     : ios ? `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(url)}` : null;
-  return { open, store, official: android ? "https://www.videolan.org/vlc/download-android.html" : "https://www.videolan.org/vlc/" };
+  const automaticOpen = android ? open.replace(/;S\.browser_fallback_url=[^;]*/, "") : open;
+  return { open, automaticOpen, store, official: android ? "https://www.videolan.org/vlc/download-android.html" : "https://www.videolan.org/vlc/" };
 }
 
 if (typeof document !== "undefined") {
@@ -28,17 +29,17 @@ if (typeof document !== "undefined") {
     const links = vlcLinks(url, navigator.userAgent);
     document.getElementById("store").href = links.store;
     document.getElementById("official").href = links.official;
-    const open = () => {
+    const open = (automatic = false) => {
       if (links.open) {
         status.textContent = "در حال درخواست بازشدن VLC… اگر باز نشد، دکمهٔ پخش را بزن یا VLC را نصب کن.";
-        location.href = links.open;
+        location.href = automatic ? links.automaticOpen : links.open;
       } else {
         status.textContent = "در VLC بخش Media → Open Network Stream را باز کن و لینک کپی‌شده را وارد کن.";
       }
     };
     play.disabled = !links.open;
     copy.disabled = false;
-    play.onclick = open;
+    play.onclick = () => open();
     copy.onclick = async () => {
       try {
         await navigator.clipboard.writeText(url);
@@ -47,7 +48,7 @@ if (typeof document !== "undefined") {
         status.textContent = "کپی خودکار ممکن نشد.";
       }
     };
-    open();
+    open(true);
   } catch (error) {
     status.textContent = error.message || "لینک معتبر نیست.";
   }
