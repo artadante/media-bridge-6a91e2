@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>پخش در VLC</title>
+<style>
+  :root{color-scheme:dark;font-family:Tahoma,sans-serif;background:#1b2321;color:#eef3f0}
+  main{max-width:440px;margin:12vh auto;padding:24px;background:#26302d;border:1px solid #34403c;border-radius:24px}
+  h1{font-size:23px}p{line-height:1.9;color:#9cada7}a,button{box-sizing:border-box;display:block;width:100%;margin:12px 0;padding:14px;border:1px solid #34403c;border-radius:14px;text-decoration:none;text-align:center;font:inherit;color:#eef3f0;background:#212a27;cursor:pointer}
+  #play{background:#10b981;color:#04261a;font-weight:bold}button:disabled{opacity:.5}#status{overflow-wrap:anywhere}
+</style>
+<main>
+  <h1>پخش در VLC</h1>
+  <p id="status" role="status">در حال آماده‌سازی…</p>
+  <button id="play" disabled>پخش در VLC</button>
+  <button id="copy" disabled>کپی لینک پخش</button>
+  <p>اگر VLC باز نشد، آن را نصب کن و به همین صفحه برگرد و «پخش در VLC» را بزن. پخش از این لینک به اینترنت نیاز دارد.</p>
+  <a id="store" rel="noreferrer" href="https://www.videolan.org/vlc/">نصب VLC</a>
+  <a id="official" rel="noreferrer" href="https://www.videolan.org/vlc/">دانلود از سایت رسمی VideoLAN</a>
+</main>
+<script type="module" src="./launcher.js"></script>
+</html>
